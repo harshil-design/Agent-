@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Gujarati AI Voice Agent</title>
+
+  <style>
+
+    body {
+      font-family: Arial;
+      padding: 20px;
+      background: #f5f5f5;
+      text-align: center;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    input {
+      width: 80%;
+      padding: 12px;
+      font-size: 16px;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 12px 18px;
+      font-size: 16px;
+      margin-top: 15px;
+      margin-right: 10px;
+      cursor: pointer;
+    }
+
+    #reply {
+      margin-top: 25px;
+      font-size: 20px;
+      color: #222;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <h1>Gujarati AI Voice Agent</h1>
+
+  <input
+    id="text"
+    type="text"
+    placeholder="અહીં બોલો અથવા લખો"
+  >
+
+  <br>
+
+  <button onclick="startListening()">
+    🎤 Speak
+  </button>
+
+  <button onclick="sendMessage()">
+    Send
+  </button>
+
+  <p id="reply"></p>
+
+  <script>
+
+    async function sendMessage() {
+
+      const input =
+        document.getElementById("text");
+
+      const text = input.value;
+
+      if (!text) return;
+
+      const response = await fetch("/voice", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          text: text
+        })
+      });
+
+      const data = await response.json();
+
+      document.getElementById("reply").innerText =
+        data.reply;
+
+      const speech =
+        new SpeechSynthesisUtterance(data.reply);
+
+      const voices =
+        speechSynthesis.getVoices();
+
+      const maleVoice = voices.find(
+        voice =>
+          voice.lang.includes("hi") ||
+          voice.lang.includes("en-IN")
+      );
+
+      if (maleVoice) {
+        speech.voice = maleVoice;
+      }
+
+      speech.lang = "gu-IN";
+      speech.pitch = 0.7;
+      speech.rate = 0.9;
+
+      speechSynthesis.cancel();
+      speechSynthesis.speak(speech);
+    }
+
+    function startListening() {
+
+      const recognition =
+        new(window.SpeechRecognition ||
+            window.webkitSpeechRecognition)();
+
+      recognition.lang = "gu-IN";
+
+      recognition.onresult = function(event) {
+
+        const text =
+          event.results[0][0].transcript;
+
+        document.getElementById("text").value =
+          text;
+
+        sendMessage();
+      };
+
+      recognition.onerror = function(event) {
+        console.log(event.error);
+      };
+
+      recognition.start();
+    }
+
+  </script>
+
+</body>
+</html>
