@@ -50,10 +50,15 @@ app.post("/voice", async (req, res) => {
       content: reply
     });
 
-    res.json({
-      user: userText,
-      reply: reply
-    });
+   res.set("Content-Type", "text/xml");
+
+res.send(`
+<Response>
+  <Say voice="alice" language="gu-IN">
+    ${reply}
+  </Say>
+</Response>
+`);
 
   } catch (error) {
 
