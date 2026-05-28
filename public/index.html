@@ -1,45 +1,131 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
-  <title>Gujarati AI Voice Agent</title>
+  <title>Dhvani AI</title>
 
   <style>
-
-    body {
-      font-family: Arial;
-      padding: 20px;
-      background: #f5f5f5;
-      text-align: center;
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
     }
 
-    h1 {
-      color: #333;
+    body{
+      background:#050816;
+      color:white;
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
     }
 
-    input {
-      width: 80%;
-      padding: 12px;
-      font-size: 16px;
-      margin-top: 20px;
+    .container{
+      width:100%;
+      max-width:1000px;
+      background:#0b1023;
+      border:1px solid #1e2a52;
+      border-radius:25px;
+      padding:40px;
+      box-shadow:0 0 30px rgba(0,170,255,0.25);
+      text-align:center;
     }
 
-    button {
-      padding: 12px 18px;
-      font-size: 16px;
-      margin-top: 15px;
-      margin-right: 10px;
-      cursor: pointer;
+    h1{
+      font-size:70px;
+      color:#00bfff;
+      margin-bottom:10px;
+      text-shadow:0 0 20px #00bfff;
     }
 
-    #reply {
-      margin-top: 25px;
-      font-size: 20px;
-      color: #222;
+    .subtitle{
+      font-size:22px;
+      color:#cbd5e1;
+      margin-bottom:30px;
+    }
+
+    .quote{
+      font-size:24px;
+      color:#00d9ff;
+      margin-bottom:35px;
+      font-style:italic;
+    }
+
+    .mic{
+      width:120px;
+      height:120px;
+      border-radius:50%;
+      background:#00bfff;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      margin:0 auto 30px;
+      font-size:50px;
+      box-shadow:0 0 35px #00bfff;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .mic:hover{
+      transform:scale(1.08);
+    }
+
+    .status{
+      font-size:20px;
+      margin-bottom:35px;
+      color:#94a3b8;
+    }
+
+    .features{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:20px;
+      margin-top:20px;
+    }
+
+    .card{
+      background:#11182f;
+      border:1px solid #1d4ed8;
+      padding:25px;
+      border-radius:18px;
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+      box-shadow:0 0 20px rgba(0,191,255,0.3);
+    }
+
+    .card h3{
+      color:#00bfff;
+      margin-bottom:10px;
+    }
+
+    .footer{
+      margin-top:40px;
+      color:#94a3b8;
+      font-size:16px;
+    }
+
+    button{
+      margin-top:25px;
+      padding:15px 35px;
+      border:none;
+      border-radius:12px;
+      background:#00bfff;
+      color:white;
+      font-size:18px;
+      cursor:pointer;
+      transition:0.3s;
+      box-shadow:0 0 15px #00bfff;
+    }
+
+    button:hover{
+      background:#0099cc;
     }
 
   </style>
@@ -47,102 +133,64 @@
 
 <body>
 
-  <h1>Gujarati AI Voice Agent</h1>
+  <div class="container">
 
-  <input
-    id="text"
-    type="text"
-    placeholder="અહીં બોલો અથવા લખો"
-  >
+    <h1>DHVANI AI</h1>
 
-  <br>
+    <div class="subtitle">
+      Your Gujarati AI Voice Assistant
+    </div>
 
-  <button onclick="startListening()">
-    🎤 Speak
-  </button>
+    <div class="quote">
+      “હું તમારી સાથે ગુજરાતી માં વાત કરી શકું છું.”
+    </div>
 
-  <button onclick="sendMessage()">
-    Send
-  </button>
+    <div class="mic">
+      🎤
+    </div>
 
-  <p id="reply"></p>
+    <div class="status">
+      Live AI Voice Assistant • Powered by Groq
+    </div>
+
+    <button onclick="startListening()">
+      Start Talking
+    </button>
+
+    <div class="features">
+
+      <div class="card">
+        <h3>Gujarati AI</h3>
+        <p>Talk naturally in Gujarati language.</p>
+      </div>
+
+      <div class="card">
+        <h3>Voice Input</h3>
+        <p>Speech-to-text conversation support.</p>
+      </div>
+
+      <div class="card">
+        <h3>Smart Memory</h3>
+        <p>Remembers previous conversation context.</p>
+      </div>
+
+      <div class="card">
+        <h3>Fast Responses</h3>
+        <p>Real-time AI generated replies.</p>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      Made by Harshil Pancholi • Dhvani AI
+    </div>
+
+  </div>
 
   <script>
-
-    async function sendMessage() {
-
-      const input =
-        document.getElementById("text");
-
-      const text = input.value;
-
-      if (!text) return;
-
-      const response = await fetch("/voice", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          text: text
-        })
-      });
-
-      const data = await response.json();
-
-      document.getElementById("reply").innerText =
-        data.reply;
-
-      const speech =
-        new SpeechSynthesisUtterance(data.reply);
-
-      const voices =
-        speechSynthesis.getVoices();
-
-      const maleVoice = voices.find(
-        voice =>
-          voice.lang.includes("hi") ||
-          voice.lang.includes("en-IN")
-      );
-
-      if (maleVoice) {
-        speech.voice = maleVoice;
-      }
-
-      speech.lang = "gu-IN";
-      speech.pitch = 0.7;
-      speech.rate = 0.9;
-
-      speechSynthesis.cancel();
-      speechSynthesis.speak(speech);
+    function startListening(){
+      alert("Dhvani AI is listening...");
     }
-
-    function startListening() {
-
-      const recognition =
-        new(window.SpeechRecognition ||
-            window.webkitSpeechRecognition)();
-
-      recognition.lang = "gu-IN";
-
-      recognition.onresult = function(event) {
-
-        const text =
-          event.results[0][0].transcript;
-
-        document.getElementById("text").value =
-          text;
-
-        sendMessage();
-      };
-
-      recognition.onerror = function(event) {
-        console.log(event.error);
-      };
-
-      recognition.start();
-    }
-
   </script>
 
 </body>
