@@ -187,11 +187,64 @@
 
   </div>
 
-  <script>
-    function startListening(){
-      alert("Dhvani AI is listening...");
-    }
-  </script>
+ <script>
+
+const button = document.querySelector("button");
+
+button.addEventListener("click", startListening);
+
+function startListening() {
+
+  const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+
+  recognition.lang = "gu-IN";
+
+  recognition.start();
+
+  recognition.onstart = () => {
+    button.innerText = "Listening...";
+  };
+
+  recognition.onresult = async (event) => {
+
+    const text = event.results[0][0].transcript;
+
+    document.querySelector(".status").innerText =
+      "You said: " + text;
+
+    const response = await fetch("/voice", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        text: text
+      })
+    });
+
+    const data = await response.text();
+
+    const cleanText = data.replace(/<[^>]*>/g, '');
+
+    const speech = new SpeechSynthesisUtterance(cleanText);
+
+    speech.lang = "gu-IN";
+
+    speech.pitch = 1;
+
+    speech.rate = 1;
+
+    speechSynthesis.speak(speech);
+
+    document.querySelector(".status").innerText =
+      "Dhvani AI replied: " + cleanText;
+
+    button.innerText = "Start Talking";
+  };
+
+}
+
+</script>
 
 </body>
 </html>
